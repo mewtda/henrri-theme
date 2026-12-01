@@ -21,8 +21,7 @@
             "text": "",
             "heading": "",
             "button_label": "",
-            "link": "shopify://collections/camisetas",
-            "bf_stripe": true
+            "link": "shopify://collections/camisetas"
           }
         },
         "s1": {
@@ -35,8 +34,7 @@
             "text": "",
             "heading": "",
             "button_label": "",
-            "link": "shopify://collections/all",
-            "bf_stripe": false
+            "link": "shopify://collections/all"
           }
         },
         "slide_UETnRy": {
@@ -49,8 +47,7 @@
             "text": "",
             "heading": "",
             "button_label": "",
-            "link": "shopify://collections/camiseta-maderite",
-            "bf_stripe": false
+            "link": "shopify://collections/camiseta-maderite"
           }
         },
         "s2": {
@@ -61,8 +58,7 @@
             "text": "Nova coleção",
             "heading": "COLEÇÃO <em>Inverno</em>",
             "button_label": "Confira",
-            "link": "shopify://collections/all",
-            "bf_stripe": false
+            "link": "shopify://collections/all"
           }
         }
       },
@@ -80,28 +76,13 @@
         "show_scroll": true
       }
     },
-    "black_friday": {
-      "type": "henrri-bf-banner",
-      "settings": {
-        "always_show": false,
-        "eyebrow": "",
-        "headline": "BLACK FRIDAY - ATÉ 60% OFF + Frete Grátis",
-        "text": "",
-        "button_label": "Aproveitar",
-        "link": "shopify://collections/all",
-        "show_stripe": true,
-        "stripe_speed": 3,
-        "padding_top": 36,
-        "padding_bottom": 36
-      }
-    },
     "best_sellers": {
       "type": "henrri-product-carousel",
       "blocks": {
         "t1": {
           "type": "tab",
           "settings": {
-            "title": "Black Henrri",
+            "title": "Mais vendidos",
             "collection": "best-sellers"
           }
         },
@@ -326,7 +307,6 @@
   },
   "order": [
     "hero",
-    "black_friday",
     "best_sellers",
     "tiles",
     "benefits",

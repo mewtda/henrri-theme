@@ -1,10 +1,9 @@
 {% doc %}
   Botões "Leve 2 / Leve 3 / Leve 4" logo acima do botão de comprar: adicionam essa quantidade
   da cor e do tamanho escolhidos direto ao carrinho, usando o formulário de produto do tema.
-  Com a Black Friday ligada, mostra quantas camisetas de brinde a quantidade dá (1 a cada 2).
 
   Preço: o Liquid mostra preço x quantidade e o JS troca pelo preço real do carrinho, porque os
-  descontos automáticos da loja (kit 2 = 5%, kit 3 = 7%, desconto por peça, "compre 2 ganhe 1")
+  descontos automáticos da loja (kit 2 = 5%, kit 3 = 7%, desconto por peça)
   não aparecem no Liquid. O JS cria carrinhos de teste pela Storefront API (sem token, uma
   chamada só para 2, 3 e 4), que não mexem no carrinho do cliente nem disparam os pixels de
   "adicionou ao carrinho". Guarda o resultado por 10 minutos.
@@ -57,7 +56,6 @@
       <div class="henrri-qty__options">
         {%- for qty in (2..4) -%}
           {%- if qty <= max_qty -%}
-            {%- assign gifts = qty | divided_by: 2 -%}
             <button type="button" class="henrri-qty__option" data-qty="{{ qty }}">
               <span class="henrri-qty__count">Leve {{ qty }}</span>
               <span class="henrri-qty__prices" data-qty-prices>
@@ -66,11 +64,6 @@
                 {%- endif -%}
                 <span class="henrri-qty__price">{{ variant.price | times: qty | money }}</span>
               </span>
-              {%- if settings.henrri_bf_enabled -%}
-                <span class="henrri-qty__gift">
-                  + {{ gifts }} {% if gifts == 1 %}camiseta{% else %}camisetas{% endif %} de brinde
-                </span>
-              {%- endif -%}
             </button>
           {%- endif -%}
         {%- endfor -%}
