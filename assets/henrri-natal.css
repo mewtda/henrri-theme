@@ -1,11 +1,13 @@
 /* Henrri — visual de Natal (Configurações do tema > Henrri > Natal)
-   Só é carregado com a opção ligada. Verde-pinheiro e dourado discreto sobre o preto e branco da marca. */
+   Só é carregado com a opção ligada. Verde-pinheiro, vermelho profundo e dourado sobre o preto e branco da marca. */
 
 .henrri-natal {
   --natal-green: #173d2e;
   --natal-green-rgb: 23, 61, 46;
   --natal-green-deep: #0e2a1f;
   --natal-green-deep-rgb: 14, 42, 31;
+  --natal-red: #a61c2e;
+  --natal-red-rgb: 166, 28, 46;
   --natal-gold: #b8975a;
   --natal-gold-light: #d3b678;
   --natal-tint: #f4f6f3;
@@ -74,7 +76,7 @@
 
 /* ---------- Cabeçalho ---------- */
 .henrri-natal .cart-count-bubble {
-  background-color: var(--natal-green);
+  background-color: var(--natal-red);
 }
 
 .henrri-natal .header-wrapper--border-bottom {
@@ -130,8 +132,8 @@
 
 /* ---------- Cards de produto ---------- */
 .henrri-natal .henrri-badge--sale {
-  background: var(--natal-green);
-  border-color: var(--natal-green);
+  background: var(--natal-red);
+  border-color: var(--natal-red);
   color: #fff;
 }
 
@@ -142,12 +144,12 @@
 .henrri-natal .price--on-sale .price-item--sale,
 .henrri-natal .henrri-qty__compare + .henrri-qty__price,
 .henrri-natal .henrri-pkit:not(.is-current) .henrri-pkit__off {
-  color: var(--natal-green);
+  color: var(--natal-red);
 }
 
 .henrri-natal .price__badge-sale {
-  background: var(--natal-green);
-  border-color: var(--natal-green);
+  background: var(--natal-red);
+  border-color: var(--natal-red);
   color: #fff;
 }
 
@@ -162,7 +164,7 @@
 }
 
 .henrri-natal .henrri-look__hotspot {
-  background: var(--natal-green);
+  background: var(--natal-red);
 }
 
 .henrri-natal .henrri-dot[aria-current='true'] {
@@ -196,7 +198,7 @@
 }
 
 .henrri-natal .henrri-shipping-strip strong {
-  color: var(--natal-green);
+  color: var(--natal-red);
 }
 
 /* ---------- Gaveta do carrinho ---------- */
@@ -210,6 +212,8 @@
 
 /* ---------- Rodapé ---------- */
 .henrri-natal .footer {
+  isolation: isolate;
+  overflow: hidden;
   --color-background: var(--natal-green-deep-rgb);
   --gradient-background: var(--natal-green-deep);
   position: relative;
@@ -237,4 +241,79 @@
 
 .henrri-natal .footer-block__heading {
   color: var(--natal-gold-light);
+}
+
+/* ---------- Botões: ficam vermelhos ao passar o mouse ---------- */
+@media (hover: hover) {
+  .henrri-natal .product-form__submit:not([disabled]):hover,
+  .henrri-natal .henrri-kit__add:not([disabled]):hover,
+  .henrri-natal .henrri-look__buy:not([disabled]):hover,
+  .henrri-natal .cart__checkout-button:not([disabled]):hover {
+    --color-button: var(--natal-red-rgb);
+    background-color: var(--natal-red);
+  }
+}
+
+/* ---------- Animações (as luzes da guirlanda piscam dentro do próprio SVG) ---------- */
+@media (prefers-reduced-motion: no-preference) {
+  .henrri-natal .henrri-marquee__item::before {
+    animation: natal-brilho 2.4s ease-in-out infinite;
+  }
+
+  .henrri-natal .henrri-marquee__item:nth-child(even)::before {
+    animation-delay: -1.2s;
+  }
+
+  /* Neve no banner e no rodapé: anda um ladrilho (30rem) por ciclo, sem emenda visível */
+  .henrri-natal .henrri-hero__slide::after,
+  .henrri-natal .footer::after {
+    content: '';
+    position: absolute;
+    top: -30rem;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    background: url('henrri-natal-neve.svg') repeat center top / 30rem 30rem;
+    pointer-events: none;
+    animation: natal-neve 14s linear infinite;
+  }
+
+  .henrri-natal .footer::after {
+    z-index: -1;
+    opacity: 0.35;
+    animation-duration: 20s;
+  }
+
+  /* Brilho que cruza o botão ao passar o mouse */
+  .henrri-natal .product-form__submit:not([disabled]),
+  .henrri-natal .henrri-kit__add:not([disabled]),
+  .henrri-natal .henrri-look__buy:not([disabled]),
+  .henrri-natal .cart__checkout-button:not([disabled]) {
+    background-image: linear-gradient(110deg, transparent 40%, rgba(255, 255, 255, 0.28) 50%, transparent 60%);
+    background-repeat: no-repeat;
+    background-size: 250% 100%;
+    background-position: 120% 0;
+    transition: background-color 0.3s ease;
+  }
+
+  .henrri-natal .product-form__submit:not([disabled]):hover,
+  .henrri-natal .henrri-kit__add:not([disabled]):hover,
+  .henrri-natal .henrri-look__buy:not([disabled]):hover,
+  .henrri-natal .cart__checkout-button:not([disabled]):hover {
+    background-position: -20% 0;
+    transition: background-color 0.3s ease, background-position 0.8s ease;
+  }
+}
+
+@keyframes natal-brilho {
+  50% {
+    opacity: 0.35;
+    scale: 0.7;
+  }
+}
+
+@keyframes natal-neve {
+  to {
+    transform: translateY(30rem);
+  }
 }
