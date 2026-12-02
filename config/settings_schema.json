@@ -77,6 +77,17 @@
         "unit": "%",
         "default": 5,
         "info": "0 esconde o preço no Pix"
+      },
+      {
+        "type": "header",
+        "content": "Natal"
+      },
+      {
+        "type": "checkbox",
+        "id": "henrri_natal_enabled",
+        "label": "Ativar visual de Natal",
+        "default": false,
+        "info": "Verde-pinheiro, dourado e guirlanda em toda a loja. Não muda textos, preços nem ofertas"
       }
     ]
   },

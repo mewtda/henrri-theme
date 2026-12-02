@@ -103,9 +103,15 @@
     {%- endunless -%}
 
     {{ 'template-giftcard.css' | asset_url | stylesheet_tag }}
+    {%- if settings.henrri_natal_enabled -%}
+      {{ 'henrri-natal.css' | asset_url | stylesheet_tag }}
+    {%- endif -%}
   </head>
 
-  <body class="gradient gift-card">
+  <body class="gradient gift-card{% if settings.henrri_natal_enabled %} henrri-natal{% endif %}">
+    {%- if settings.henrri_natal_enabled -%}
+      <div class="henrri-natal-guirlanda" aria-hidden="true"></div>
+    {%- endif -%}
     <header>
       <div class="gift-card__price">
         <h1>

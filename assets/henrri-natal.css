@@ -1,0 +1,240 @@
+/* Henrri — visual de Natal (Configurações do tema > Henrri > Natal)
+   Só é carregado com a opção ligada. Verde-pinheiro e dourado discreto sobre o preto e branco da marca. */
+
+.henrri-natal {
+  --natal-green: #173d2e;
+  --natal-green-rgb: 23, 61, 46;
+  --natal-green-deep: #0e2a1f;
+  --natal-green-deep-rgb: 14, 42, 31;
+  --natal-gold: #b8975a;
+  --natal-gold-light: #d3b678;
+  --natal-tint: #f4f6f3;
+  --natal-star: polygon(50% 0, 58% 42%, 100% 50%, 58% 58%, 50% 100%, 42% 58%, 0 50%, 42% 42%);
+}
+
+/* ---------- Guirlanda abaixo do cabeçalho ---------- */
+/* base.css esconde div vazia (div:empty) — a guirlanda é vazia de propósito */
+.henrri-natal-guirlanda,
+.henrri-natal-guirlanda:empty {
+  display: block;
+}
+
+.henrri-natal-guirlanda {
+  height: 3.4rem;
+  background: #fff url('henrri-natal-guirlanda.svg') repeat-x center top / auto 3.4rem;
+}
+
+@media screen and (min-width: 750px) {
+  .henrri-natal-guirlanda {
+    height: 4.6rem;
+    background-size: auto 4.6rem;
+  }
+}
+
+/* Vale-presente: o body tem largura máxima e respiro próprio; a guirlanda vai de ponta a ponta */
+.henrri-natal.gift-card {
+  overflow-x: hidden;
+}
+
+.gift-card .henrri-natal-guirlanda {
+  width: 100vw;
+  margin: -3rem calc(50% - 50vw) 3rem;
+}
+
+@media screen and (min-width: 750px) {
+  .gift-card .henrri-natal-guirlanda {
+    margin-top: -5rem;
+  }
+}
+
+/* ---------- Faixa do topo ---------- */
+.henrri-natal .henrri-marquee {
+  background: var(--natal-green);
+}
+
+.henrri-natal .henrri-marquee__item {
+  position: relative;
+}
+
+.henrri-natal .henrri-marquee__item::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 0;
+  width: 1rem;
+  height: 1rem;
+  background: var(--natal-gold-light);
+  clip-path: var(--natal-star);
+  transform: translate(-50%, -50%);
+}
+
+.henrri-natal .henrri-marquee__group:first-child .henrri-marquee__item:first-child::before {
+  transform: translate(0, -50%);
+}
+
+/* ---------- Cabeçalho ---------- */
+.henrri-natal .cart-count-bubble {
+  background-color: var(--natal-green);
+}
+
+.henrri-natal .header-wrapper--border-bottom {
+  border-bottom-color: var(--natal-gold);
+}
+
+.henrri-natal .mega-menu__content {
+  border-top-color: var(--natal-gold);
+}
+
+/* ---------- Títulos: estrela dourada entre dois fios ---------- */
+.henrri-natal .henrri-title::after,
+.henrri-natal .henrri-reviews__title::after,
+.henrri-natal .collection-hero__title::after,
+.henrri-natal .main-page-title::after,
+.henrri-natal .title--primary::after,
+.henrri-natal .template-404 .title::after,
+.henrri-natal .cart__empty-text::after {
+  content: '';
+  display: block;
+  width: 9rem;
+  height: 1.2rem;
+  margin-top: 1.2rem;
+  background: var(--natal-gold);
+  clip-path: polygon(
+    0 46%, 40% 46%, 43.3% 46%, 49% 43%, 50% 0, 51% 43%, 56.7% 46%, 100% 46%,
+    100% 54%, 56.7% 54%, 51% 57%, 50% 100%, 49% 57%, 43.3% 54%, 0 54%
+  );
+}
+
+.henrri-natal .henrri-title::after,
+.henrri-natal .henrri-reviews__title::after,
+.henrri-natal .collection-hero__title::after,
+.henrri-natal .template-404 .title::after,
+.henrri-natal .cart__empty-text::after,
+.henrri-natal .center > .title--primary::after {
+  margin-left: auto;
+  margin-right: auto;
+}
+
+/* Título de coleção alinhado à esquerda no tema */
+.henrri-natal .collection-hero__title::after {
+  margin-left: 0;
+}
+
+.henrri-natal .henrri-tabs__tab[aria-selected='true'] {
+  color: var(--natal-green);
+  text-decoration: underline;
+  text-decoration-color: var(--natal-gold);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.6rem;
+}
+
+/* ---------- Cards de produto ---------- */
+.henrri-natal .henrri-badge--sale {
+  background: var(--natal-green);
+  border-color: var(--natal-green);
+  color: #fff;
+}
+
+.henrri-natal .henrri-badge--best svg {
+  color: var(--natal-gold);
+}
+
+.henrri-natal .price--on-sale .price-item--sale,
+.henrri-natal .henrri-qty__compare + .henrri-qty__price,
+.henrri-natal .henrri-pkit:not(.is-current) .henrri-pkit__off {
+  color: var(--natal-green);
+}
+
+.henrri-natal .price__badge-sale {
+  background: var(--natal-green);
+  border-color: var(--natal-green);
+  color: #fff;
+}
+
+/* ---------- Home ---------- */
+.henrri-natal .henrri-benefits {
+  border-color: var(--natal-gold);
+}
+
+.henrri-natal .henrri-benefits__icon,
+.henrri-natal .henrri-trust__icon {
+  color: var(--natal-green);
+}
+
+.henrri-natal .henrri-look__hotspot {
+  background: var(--natal-green);
+}
+
+.henrri-natal .henrri-dot[aria-current='true'] {
+  background: var(--natal-green);
+}
+
+.henrri-natal .henrri-hero__dots .henrri-dot[aria-current='true'] {
+  background: var(--natal-gold-light);
+}
+
+/* ---------- Botões de compra ---------- */
+.henrri-natal .product-form__submit:not([disabled]),
+.henrri-natal .henrri-kit__add:not([disabled]),
+.henrri-natal .henrri-look__buy:not([disabled]),
+.henrri-natal .cart__checkout-button:not([disabled]) {
+  --color-button: var(--natal-green-rgb);
+  --color-button-text: 255, 255, 255;
+  background-color: var(--natal-green);
+  color: #fff;
+}
+
+/* ---------- Página de produto ---------- */
+.henrri-natal .henrri-qty {
+  --qty-accent: var(--natal-green);
+}
+
+.henrri-natal .henrri-shipping-strip {
+  background: var(--natal-tint);
+  border-top: 1px solid var(--natal-gold);
+  border-bottom: 1px solid var(--natal-gold);
+}
+
+.henrri-natal .henrri-shipping-strip strong {
+  color: var(--natal-green);
+}
+
+/* ---------- Gaveta do carrinho ---------- */
+.henrri-natal cart-drawer:not(.is-empty) .drawer__inner::before {
+  content: '';
+  flex-shrink: 0;
+  height: 2.6rem;
+  margin: 0 -1.5rem;
+  background: url('henrri-natal-guirlanda.svg') repeat-x center top / auto 2.6rem;
+}
+
+/* ---------- Rodapé ---------- */
+.henrri-natal .footer {
+  --color-background: var(--natal-green-deep-rgb);
+  --gradient-background: var(--natal-green-deep);
+  position: relative;
+  background: var(--natal-green-deep);
+}
+
+/* Ocupa o espaço que o rodapé já tem acima do conteúdo */
+.henrri-natal .footer::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3.4rem;
+  background: url('henrri-natal-guirlanda-clara.svg') repeat-x center top / auto 3.4rem;
+  pointer-events: none;
+}
+
+@media screen and (min-width: 750px) {
+  .henrri-natal .footer::before {
+    height: 4.6rem;
+    background-size: auto 4.6rem;
+  }
+}
+
+.henrri-natal .footer-block__heading {
+  color: var(--natal-gold-light);
+}

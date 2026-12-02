@@ -322,9 +322,12 @@
         document.documentElement.classList.add('shopify-design-mode');
       }
     </script>
+    {%- if settings.henrri_natal_enabled -%}
+      {{ 'henrri-natal.css' | asset_url | stylesheet_tag }}
+    {%- endif -%}
   </head>
 
-  <body class="gradient{% if settings.animations_hover_elements != 'none' %} animate--hover-{{ settings.animations_hover_elements }}{% endif %}">
+  <body class="gradient{% if settings.animations_hover_elements != 'none' %} animate--hover-{{ settings.animations_hover_elements }}{% endif %}{% if settings.henrri_natal_enabled %} henrri-natal{% endif %}">
     <a class="skip-to-content-link button visually-hidden" href="#MainContent">
       {{ 'accessibility.skip_to_text' | t }}
     </a>
@@ -334,6 +337,9 @@
     {%- endif -%}
 
     {% sections 'header-group' %}
+    {%- if settings.henrri_natal_enabled -%}
+      <div class="henrri-natal-guirlanda" aria-hidden="true"></div>
+    {%- endif -%}
 
     <main
       id="MainContent"
