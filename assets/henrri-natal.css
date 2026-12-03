@@ -11,7 +11,15 @@
   --natal-gold: #b8975a;
   --natal-gold-light: #d3b678;
   --natal-tint: #f4f6f3;
+  --natal-borda: 1rem;
+  --natal-bengala: linear-gradient(-45deg, var(--natal-red) 25%, #fff 25% 50%, var(--natal-red) 50% 75%, #fff 75%);
   --natal-star: polygon(50% 0, 58% 42%, 100% 50%, 58% 58%, 50% 100%, 42% 58%, 0 50%, 42% 42%);
+}
+
+@media screen and (min-width: 750px) {
+  .henrri-natal {
+    --natal-borda: 1.4rem;
+  }
 }
 
 /* ---------- Guirlanda abaixo do cabeçalho ---------- */
@@ -22,14 +30,14 @@
 }
 
 .henrri-natal-guirlanda {
-  height: 3.4rem;
-  background: #fff url('henrri-natal-guirlanda.svg') repeat-x center top / auto 3.4rem;
+  height: 4.6rem;
+  background: #fff url('henrri-natal-guirlanda.svg') repeat-x center top / auto 4.6rem;
 }
 
 @media screen and (min-width: 750px) {
   .henrri-natal-guirlanda {
-    height: 4.6rem;
-    background-size: auto 4.6rem;
+    height: 6.4rem;
+    background-size: auto 6.4rem;
   }
 }
 
@@ -80,7 +88,20 @@
 }
 
 .henrri-natal .header-wrapper--border-bottom {
-  border-bottom: 0.3rem solid var(--natal-red);
+  border-bottom: var(--natal-borda) solid var(--natal-red);
+}
+
+/* Faixa de bengala doce por cima da borda */
+.henrri-natal .header-wrapper--border-bottom::after {
+  content: '';
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  height: var(--natal-borda);
+  background: var(--natal-bengala) 0 0 / 2.8rem 2.8rem;
+  box-shadow: inset 0 0.3rem 0.3rem rgba(255, 255, 255, 0.4), inset 0 -0.3rem 0.3rem rgba(0, 0, 0, 0.22);
+  pointer-events: none;
 }
 
 .henrri-natal .mega-menu__content {
@@ -223,7 +244,8 @@
 }
 
 .henrri-natal .cart-drawer .drawer__inner {
-  border-left: 0.3rem solid var(--natal-red);
+  border-left: 1rem solid var(--natal-red);
+  border-image: repeating-linear-gradient(-45deg, var(--natal-red) 0 10px, #fff 10px 20px) 0 0 0 10;
 }
 
 /* ---------- Rodapé ---------- */
@@ -233,12 +255,21 @@
   --color-background: var(--natal-green-deep-rgb);
   --gradient-background: var(--natal-green-deep);
   position: relative;
-  background: var(--natal-green-deep);
+  --natal-galho: 3.4rem;
+  background: url('henrri-natal-guirlanda-clara.svg') repeat-x center var(--natal-borda) / auto var(--natal-galho),
+    url('henrri-natal-floresta.svg') repeat-x center bottom / auto 12rem,
+    var(--natal-green-deep);
 }
 
-/* :not repete o peso da regra do tema que tira a borda do rodapé */
-.henrri-natal .footer:not(.henrri-natal) {
-  border-top: 0.3rem solid var(--natal-red);
+@media screen and (min-width: 750px) {
+  .henrri-natal .footer {
+    --natal-galho: 4.6rem;
+  }
+}
+
+/* Abre espaço para a faixa de bengala doce acima da guirlanda */
+.henrri-natal .footer__content-top {
+  border-top: var(--natal-borda) solid transparent;
 }
 
 /* Ocupa o espaço que o rodapé já tem acima do conteúdo */
@@ -248,20 +279,24 @@
   top: 0;
   left: 0;
   right: 0;
-  height: 3.4rem;
-  background: url('henrri-natal-guirlanda-clara.svg') repeat-x center top / auto 3.4rem;
+  height: var(--natal-borda);
+  background: linear-gradient(rgba(255, 255, 255, 0.35), transparent 40% 60%, rgba(0, 0, 0, 0.25)) 0 0 / 100% var(--natal-borda) no-repeat,
+    var(--natal-bengala) 0 0 / 2.8rem 2.8rem;
   pointer-events: none;
-}
-
-@media screen and (min-width: 750px) {
-  .henrri-natal .footer::before {
-    height: 4.6rem;
-    background-size: auto 4.6rem;
-  }
 }
 
 .henrri-natal .footer-block__heading {
   color: var(--natal-gold-light);
+}
+
+/* ---------- Botões: neve acumulada no topo ---------- */
+.henrri-natal .product-form__submit:not([disabled]),
+.henrri-natal .henrri-kit__add:not([disabled]),
+.henrri-natal .henrri-look__buy:not([disabled]),
+.henrri-natal .cart__checkout-button:not([disabled]) {
+  background-image: url('henrri-natal-neve-botao.svg');
+  background-repeat: repeat-x;
+  background-size: auto 1rem;
 }
 
 /* ---------- Botões: ficam vermelhos ao passar o mouse ---------- */
@@ -285,6 +320,14 @@
     animation-delay: -1.2s;
   }
 
+  .henrri-natal .header-wrapper--border-bottom::after {
+    animation: natal-bengala 1.8s linear infinite;
+  }
+
+  .henrri-natal .footer::before {
+    animation: natal-bengala-rodape 1.8s linear infinite;
+  }
+
   /* Neve no banner e no rodapé: anda um ladrilho (30rem) por ciclo, sem emenda visível */
   .henrri-natal .henrri-hero__slide::after,
   .henrri-natal .footer::after {
@@ -301,7 +344,7 @@
 
   .henrri-natal .footer::after {
     z-index: -1;
-    opacity: 0.35;
+    opacity: 0.2;
     animation-duration: 20s;
   }
 
@@ -310,10 +353,11 @@
   .henrri-natal .henrri-kit__add:not([disabled]),
   .henrri-natal .henrri-look__buy:not([disabled]),
   .henrri-natal .cart__checkout-button:not([disabled]) {
-    background-image: linear-gradient(110deg, transparent 40%, rgba(255, 255, 255, 0.28) 50%, transparent 60%);
-    background-repeat: no-repeat;
-    background-size: 250% 100%;
-    background-position: 120% 0;
+    background-image: url('henrri-natal-neve-botao.svg'),
+      linear-gradient(110deg, transparent 40%, rgba(255, 255, 255, 0.28) 50%, transparent 60%);
+    background-repeat: repeat-x, no-repeat;
+    background-size: auto 1rem, 250% 100%;
+    background-position: 0 0, 120% 0;
     transition: background-color 0.3s ease;
   }
 
@@ -321,7 +365,7 @@
   .henrri-natal .henrri-kit__add:not([disabled]):hover,
   .henrri-natal .henrri-look__buy:not([disabled]):hover,
   .henrri-natal .cart__checkout-button:not([disabled]):hover {
-    background-position: -20% 0;
+    background-position: 0 0, -20% 0;
     transition: background-color 0.3s ease, background-position 0.8s ease;
   }
 }
@@ -336,5 +380,17 @@
 @keyframes natal-neve {
   to {
     transform: translateY(30rem);
+  }
+}
+
+@keyframes natal-bengala {
+  to {
+    background-position: 2.8rem 0;
+  }
+}
+
+@keyframes natal-bengala-rodape {
+  to {
+    background-position: 0 0, 2.8rem 0;
   }
 }
