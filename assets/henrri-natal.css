@@ -80,14 +80,20 @@
 }
 
 .henrri-natal .header-wrapper--border-bottom {
-  border-bottom-color: var(--natal-gold);
+  border-bottom: 0.3rem solid var(--natal-red);
 }
 
 .henrri-natal .mega-menu__content {
-  border-top-color: var(--natal-gold);
+  border-top-color: var(--natal-red);
 }
 
-/* ---------- Títulos: estrela dourada entre dois fios ---------- */
+.henrri-natal .header__active-menu-item,
+.henrri-natal .header__menu-item:hover span {
+  color: var(--natal-red);
+  text-decoration-color: var(--natal-red);
+}
+
+/* ---------- Títulos: estrela dourada entre dois fios vermelhos ---------- */
 .henrri-natal .henrri-title::after,
 .henrri-natal .henrri-reviews__title::after,
 .henrri-natal .collection-hero__title::after,
@@ -100,7 +106,7 @@
   width: 9rem;
   height: 1.2rem;
   margin-top: 1.2rem;
-  background: var(--natal-gold);
+  background: linear-gradient(90deg, var(--natal-red) 42%, var(--natal-gold) 42% 58%, var(--natal-red) 58%);
   clip-path: polygon(
     0 46%, 40% 46%, 43.3% 46%, 49% 43%, 50% 0, 51% 43%, 56.7% 46%, 100% 46%,
     100% 54%, 56.7% 54%, 51% 57%, 50% 100%, 49% 57%, 43.3% 54%, 0 54%
@@ -123,11 +129,17 @@
 }
 
 .henrri-natal .henrri-tabs__tab[aria-selected='true'] {
-  color: var(--natal-green);
+  color: var(--natal-red);
   text-decoration: underline;
-  text-decoration-color: var(--natal-gold);
-  text-decoration-thickness: 1px;
+  text-decoration-color: var(--natal-red);
+  text-decoration-thickness: 2px;
   text-underline-offset: 0.6rem;
+}
+
+.henrri-natal .henrri-pill.is-active {
+  border-color: var(--natal-red);
+  background: var(--natal-red);
+  color: #fff;
 }
 
 /* ---------- Cards de produto ---------- */
@@ -155,12 +167,12 @@
 
 /* ---------- Home ---------- */
 .henrri-natal .henrri-benefits {
-  border-color: var(--natal-gold);
+  border-color: var(--natal-red);
 }
 
 .henrri-natal .henrri-benefits__icon,
 .henrri-natal .henrri-trust__icon {
-  color: var(--natal-green);
+  color: var(--natal-red);
 }
 
 .henrri-natal .henrri-look__hotspot {
@@ -168,7 +180,7 @@
 }
 
 .henrri-natal .henrri-dot[aria-current='true'] {
-  background: var(--natal-green);
+  background: var(--natal-red);
 }
 
 .henrri-natal .henrri-hero__dots .henrri-dot[aria-current='true'] {
@@ -193,8 +205,8 @@
 
 .henrri-natal .henrri-shipping-strip {
   background: var(--natal-tint);
-  border-top: 1px solid var(--natal-gold);
-  border-bottom: 1px solid var(--natal-gold);
+  border-top: 1px solid var(--natal-red);
+  border-bottom: 1px solid var(--natal-red);
 }
 
 .henrri-natal .henrri-shipping-strip strong {
@@ -210,6 +222,10 @@
   background: url('henrri-natal-guirlanda.svg') repeat-x center top / auto 2.6rem;
 }
 
+.henrri-natal .cart-drawer .drawer__inner {
+  border-left: 0.3rem solid var(--natal-red);
+}
+
 /* ---------- Rodapé ---------- */
 .henrri-natal .footer {
   isolation: isolate;
@@ -218,6 +234,11 @@
   --gradient-background: var(--natal-green-deep);
   position: relative;
   background: var(--natal-green-deep);
+}
+
+/* :not repete o peso da regra do tema que tira a borda do rodapé */
+.henrri-natal .footer:not(.henrri-natal) {
+  border-top: 0.3rem solid var(--natal-red);
 }
 
 /* Ocupa o espaço que o rodapé já tem acima do conteúdo */
