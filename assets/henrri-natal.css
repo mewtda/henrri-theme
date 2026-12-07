@@ -91,11 +91,15 @@
   border-bottom: var(--natal-borda) solid var(--natal-red);
 }
 
-/* Faixa de bengala doce por cima da borda */
+/* Faixa de bengala doce na borda superior do cabeçalho (a de baixo fica com a guirlanda) */
+.henrri-natal .header-wrapper--border-bottom {
+  border-top: var(--natal-borda) solid var(--natal-red);
+}
+
 .henrri-natal .header-wrapper--border-bottom::after {
   content: '';
   position: absolute;
-  top: 100%;
+  top: calc(var(--natal-borda) * -1);
   left: 0;
   right: 0;
   height: var(--natal-borda);
