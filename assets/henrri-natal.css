@@ -104,6 +104,26 @@
   pointer-events: none;
 }
 
+/* Guirlanda de pinheiro enrolada na borda: a corda cruza a faixa de bengala e pende um pouco sobre a página.
+   No SVG a faixa ocupa 16 de 72 unidades de altura, centrada em y=22 — por isso 4.5x e -0.875x a borda. */
+.henrri-natal .header-wrapper--border-bottom::before {
+  content: '';
+  position: absolute;
+  z-index: 1;
+  top: calc(100% - var(--natal-borda) * 0.875);
+  left: 0;
+  right: 0;
+  height: calc(var(--natal-borda) * 4.5);
+  background: url('henrri-natal-guirlanda-borda.svg') repeat-x 0 0 / auto 100%;
+  pointer-events: none;
+}
+
+/* Menus abertos ficam por cima da guirlanda */
+.henrri-natal .mega-menu__content,
+.henrri-natal .header__submenu {
+  z-index: 2;
+}
+
 .henrri-natal .mega-menu__content {
   border-top-color: var(--natal-red);
 }
