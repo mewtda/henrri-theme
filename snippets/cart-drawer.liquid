@@ -488,6 +488,99 @@
         </form>
       </cart-drawer-items>
       <div class="drawer__footer">
+        {% assign gift_product = all_products['embalagem-para-presente-henrri'] %}
+{% assign gift_variant = gift_product.selected_or_first_available_variant %}
+{% assign gift_added = false %}
+
+{% for item in cart.items %}
+  {% if item.variant.id == gift_variant.id %}
+    {% assign gift_added = true %}
+  {% endif %}
+{% endfor %}
+
+{% if gift_product != blank and gift_variant.available and cart != empty %}
+
+  <style>
+    .henrri-gift-option {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 12px;
+      margin-bottom: 15px;
+      border: 1px solid #dedede;
+      border-radius: 4px;
+      background: #fafafa;
+      cursor: pointer;
+    }
+
+    .henrri-gift-option img {
+      width: 55px;
+      height: 75px;
+      object-fit: contain;
+    }
+
+    .henrri-gift-info {
+      flex: 1;
+      font-size: 13px;
+      line-height: 1.4;
+    }
+
+    .henrri-gift-title {
+      font-weight: 600;
+      font-size: 14px;
+      margin-bottom: 4px;
+    }
+
+    .henrri-gift-price {
+      font-weight: 600;
+      margin-top: 4px;
+    }
+
+    .henrri-gift-option input {
+      width: 19px;
+      height: 19px;
+      accent-color: #000;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+  </style>
+
+  <label class="henrri-gift-option">
+
+    {% if gift_product.featured_image %}
+      <img
+        src="{{ gift_product.featured_image | image_url: width: 150 }}"
+        alt="Embalagem para presente"
+        width="55"
+        height="75"
+      >
+    {% endif %}
+
+    <div class="henrri-gift-info">
+      <div class="henrri-gift-title">
+        Embalagem para presente
+      </div>
+
+      <div>
+        Deixe seu pedido ainda mais especial.
+      </div>
+
+      <div class="henrri-gift-price">
+        {{ gift_variant.price | money }}
+      </div>
+    </div>
+
+    <input
+      type="checkbox"
+      aria-label="Adicionar embalagem para presente"
+      data-variant-id="{{ gift_variant.id }}"
+      {% if gift_added %}checked{% endif %}
+      onchange="henrriToggleGift(this)"
+    >
+
+  </label>
+
+{% endif %}
         {%- if settings.show_cart_note -%}
           <details id="Details-CartDrawer">
             <summary>
@@ -595,3 +688,102 @@
     </div>
   </div>
 </cart-drawer>
+<script>
+  window.henrriToggleGift = async function(checkbox) {
+
+    const variantId = Number(checkbox.dataset.variantId);
+    const checked = checkbox.checked;
+    const drawer = document.querySelector('cart-drawer');
+    const checkout = document.getElementById('CartDrawer-Checkout');
+    const root = window.Shopify.routes.root;
+
+    checkbox.disabled = true;
+    if (checkout) checkout.disabled = true;
+
+    try {
+
+      const sections = drawer.getSectionsToRender()
+        .map(section => section.id);
+
+      let endpoint;
+      let body;
+
+      if (checked) {
+
+        endpoint = 'cart/add.js';
+
+        body = {
+          items: [
+            {
+              id: variantId,
+              quantity: 1
+            }
+          ]
+        };
+
+      } else {
+
+        endpoint = 'cart/update.js';
+
+        body = {
+          updates: {
+            [variantId]: 0
+          }
+        };
+
+      }
+
+      body.sections = sections;
+      body.sections_url = window.location.pathname;
+
+      const response = await fetch(root + endpoint, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          'Accept': 'application/json'
+        },
+        body: JSON.stringify(body)
+      });
+
+      const data = await response.json();
+
+      if (!response.ok || data.status) {
+        throw new Error(
+          data.description || 'Erro ao atualizar o carrinho.'
+        );
+      }
+
+      if (!data.sections ||
+          sections.some(id => !data.sections[id])) {
+        window.location.reload();
+        return;
+      }
+
+      drawer.renderContents(data);
+
+      if (typeof publish === 'function' &&
+          typeof PUB_SUB_EVENTS !== 'undefined') {
+        publish(PUB_SUB_EVENTS.cartUpdate, {
+          source: 'henrri-gift',
+          cartData: data,
+          productVariantId: variantId
+        });
+      }
+
+    } catch (error) {
+
+      console.error(error);
+      checkbox.checked = !checked;
+
+      alert('Não foi possível atualizar a embalagem. Tente novamente.');
+
+    } finally {
+
+      checkbox.disabled = false;
+
+      if (checkout) checkout.disabled = false;
+
+    }
+
+  };
+</script>
