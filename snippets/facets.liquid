@@ -749,7 +749,52 @@
                       </details>
                   {% endcase %}
                 {%- endfor -%}
-              {%- endif -%}
+                {%- endif -%}
+                {% if template.name == 'collection' and enable_filtering %}
+  <details class="mobile-facets__details">
+    <summary class="mobile-facets__summary focus-inset">
+      <div>
+        <span>Gola</span>
+        <span class="mobile-facets__arrow">
+          {{- 'icon-arrow.svg' | inline_asset_content -}}
+        </span>
+      </div>
+    </summary>
+
+    <div class="mobile-facets__submenu gradient">
+      <button
+        class="mobile-facets__close-button link link--text focus-inset"
+        aria-expanded="true"
+        type="button"
+      >
+        {{- 'icon-arrow.svg' | inline_asset_content -}}
+        <span>Gola</span>
+      </button>
+
+      <ul class="mobile-facets__list list-unstyled">
+        {% assign gola_handles = 'camiseta-gola-o|camiseta-gola-v|gola-alta-em-alg-egipcio-1' | split: '|' %}
+        {% assign gola_labels = 'Gola O|Gola V|Gola Alta' | split: '|' %}
+
+        {% for gola_handle in gola_handles %}
+          {% assign gola_collection = collections[gola_handle] %}
+
+          {% if gola_collection != blank %}
+            <li class="mobile-facets__item list-menu__item">
+              <a
+                href="{{ gola_collection.url }}"
+                class="mobile-facets__label"
+                style="color: inherit; text-decoration: none; padding: 15px 25px; display: block;"
+              >
+                {{ gola_labels[forloop.index0] }}
+              </a>
+            </li>
+          {% endif %}
+        {% endfor %}
+      </ul>
+    </div>
+  </details>
+{% endif %}
+
 
               {%- if enable_sorting -%}
                 <div
