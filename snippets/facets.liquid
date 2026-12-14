@@ -350,11 +350,10 @@
 
     <div class="facets__display">
       <ul class="facets__list list-unstyled" style="padding: 15px 20px;">
-        {% assign gola_names = 'Gola O em Alg. Egípcio|Gola V em Alg. Egípcio|Gola Alta em Alg. Egípcio' | split: '|' %}
+        {% assign gola_handles = 'camiseta-gola-o|camiseta-gola-v|gola-alta-em-alg-egipcio-1' | split: '|' %}
         {% assign gola_labels = 'Gola O|Gola V|Gola Alta' | split: '|' %}
 
-        {% for gola_name in gola_names %}
-          {% assign gola_handle = gola_name | handleize %}
+        {% for gola_handle in gola_handles %}
           {% assign gola_collection = collections[gola_handle] %}
 
           {% if gola_collection != blank %}
