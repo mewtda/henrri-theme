@@ -339,6 +339,37 @@
                   </details>
               {% endcase %}
             {%- endfor -%}
+            {% if template.name == 'collection' %}
+  <details class="disclosure-has-popup facets__disclosure">
+    <summary class="facets__summary caption-large focus-offset">
+      <div>
+        <span>Gola</span>
+        {{- 'icon-caret.svg' | inline_asset_content -}}
+      </div>
+    </summary>
+
+    <div class="facets__display">
+      <ul class="facets__list list-unstyled" style="padding: 15px 20px;">
+        {% assign gola_names = 'Gola O em Alg. Egípcio|Gola V em Alg. Egípcio|Gola Alta em Alg. Egípcio' | split: '|' %}
+        {% assign gola_labels = 'Gola O|Gola V|Gola Alta' | split: '|' %}
+
+        {% for gola_name in gola_names %}
+          {% assign gola_handle = gola_name | handleize %}
+          {% assign gola_collection = collections[gola_handle] %}
+
+          {% if gola_collection != blank %}
+            <li style="padding: 8px 0;">
+              <a href="{{ gola_collection.url }}"
+                 style="color: inherit; text-decoration: none;">
+                {{ gola_labels[forloop.index0] }}
+              </a>
+            </li>
+          {% endif %}
+        {% endfor %}
+      </ul>
+    </div>
+  </details>
+{% endif %}
           </div>
           {% comment %} Pills after filtes on filter type horizontal {% endcomment %}
           {%- if filter_type == 'horizontal' -%}
